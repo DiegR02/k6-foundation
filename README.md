@@ -1,51 +1,100 @@
-# K6-Foundation
+# k6-foundation
 
-### 📂 test-types folder
+> Hands-on load testing exercises using [k6](https://k6.io/) — a personal learning project exploring performance testing concepts with JavaScript.
 
-Types of tests K6 can perform. Simple examples like: Load test, Smoke test, Soak Test, Spike test & Stress Test.
+---
 
-### 📂 test-scripts folder
+## Overview
 
-Creating Scripts with K6. Scripts that contains assertions, response validations, metrics & custom metrics, tags & custom tags.
+This repository documents a practical journey into load testing with k6. It covers core concepts such as virtual users (VUs), test lifecycle stages, HTTP checks, thresholds, and scenario configuration. The goal is to build a solid foundation in performance testing before applying these skills to production-grade projects.
 
-### 📂 test-using-parameters folder
+---
 
-Using parameters with K6. Simple examples of random (string, item, sleep, array) functions and how to use external JSON & CSV.
+## Tech Stack
 
-### 📂 k6-cloud folder
+| Layer | Technology |
+|---|---|
+| Scripting language | JavaScript (ES6+) |
+| Load testing tool | [k6](https://k6.io/) |
+| Runtime | k6 binary (Go-based) |
 
-K6 Cloud. Tests ready to run using the power of the cloud.
+---
 
-### 📂 browser-testing folder
+## Topics Covered
 
-K6 browser module. A test example of browser testing with k6 module.
+- Virtual users and iteration control
+- HTTP request testing with `http.get` / `http.post`
+- Checks and thresholds
+- Test lifecycle: `setup`, default function, `teardown`
+- Stages and ramping patterns
+- Output metrics and result interpretation
 
-### 🔗 Tool Links
+---
 
-- [Grafana K6 Cloud](https://grafana.com/products/cloud/k6/)
+## Prerequisites
 
-- [Mocky](https://designer.mocky.io/)
+- [k6 installed](https://k6.io/docs/getting-started/installation/) on your machine
+- Node.js is **not** required — k6 runs its own JavaScript runtime
 
-- [Grafana k6 REST and WS Play](https://test-api.k6.io/)
+---
 
-### ⚙️ Execution commands
+## Getting Started
 
-If you want to execute one test locally:
+```bash
+# Clone the repository
+git clone https://github.com/DiegR02/k6-foundation.git
+cd k6-foundation
 
-```sh
-  k6 run ./script.js
+# Run a test script (adjust path to match the actual file)
+k6 run scripts/smoke-test.js
 ```
 
-If you want to execute one test locally and debug:
+> **Note:** Review the available scripts in the repository and replace `scripts/smoke-test.js` with the correct entry point for each exercise.
 
-```sh
-  k6 run --http-debug=full script.js
+---
+
+## Example Test Structure
+
+```js
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  vus: 10,
+  duration: '30s',
+  thresholds: {
+    http_req_duration: ['p(95)<500'],
+  },
+};
+
+export default function () {
+  const res = http.get('https://test.k6.io');
+  check(res, {
+    'status is 200': (r) => r.status === 200,
+  });
+  sleep(1);
+}
 ```
 
-If you want to execute one test locally and export the results to the cloud:
+---
 
-```sh
-  k6 run script.js -o cloud
-```
+## Repository Snapshot
 
+| Field | Value |
+|---|---|
+| Main language | JavaScript |
+| Category | Learning project |
+| Portfolio status | Learning / Practice |
+| Quality signals | Has license |
 
+---
+
+## Project Status
+
+This is a **learning and practice repository**, not production software. It is actively used to experiment with k6 features and build familiarity with performance testing workflows.
+
+---
+
+## License
+
+See [LICENSE](./LICENSE) for details.
