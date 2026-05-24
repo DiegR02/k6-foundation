@@ -1,100 +1,81 @@
 # k6-foundation
 
-> Hands-on load testing exercises using [k6](https://k6.io/) — a personal learning project exploring performance testing concepts with JavaScript.
+A personal learning repository for exploring [k6](https://k6.io/) — an open-source load-testing tool. The scripts cover core k6 concepts organised into focused topic directories.
 
 ---
 
-## Overview
+## Project Structure
 
-This repository documents a practical journey into load testing with k6. It covers core concepts such as virtual users (VUs), test lifecycle stages, HTTP checks, thresholds, and scenario configuration. The goal is to build a solid foundation in performance testing before applying these skills to production-grade projects.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Scripting language | JavaScript (ES6+) |
-| Load testing tool | [k6](https://k6.io/) |
-| Runtime | k6 binary (Go-based) |
+```
+k6-foundation/
+├── browser-testing/
+│   ├── browser.js                  # Browser-based test script
+│   └── screenshots/                # Captured screenshots from browser runs
+├── k6-cloud/
+│   ├── first-script.js             # First script run on k6 Cloud
+│   ├── k6-test-api.js              # API test executed via k6 Cloud
+│   └── img/                        # Reference screenshots from cloud runs
+├── test-scripts/
+│   ├── custom-metrics.js           # Defining and tracking custom metrics
+│   ├── custom-tags.js              # Applying custom tags to requests
+│   ├── groups.js                   # Organising checks with groups
+│   ├── http-delete.js              # HTTP DELETE request example
+│   ├── http-get.js                 # HTTP GET request example
+│   ├── http-post.js                # HTTP POST request example
+│   ├── scenario.js                 # Scenario-based execution config
+│   └── system-tags.js              # Working with k6 system tags
+├── test-types/
+│   ├── breakpoint-test.js          # Breakpoint test
+│   ├── first-script.js             # Introductory script
+│   ├── load-test.js                # Load test
+│   ├── smoke-test.js               # Smoke test
+│   ├── soak-test.js                # Soak test
+│   ├── spike-test.js               # Spike test
+│   └── stress-test.js              # Stress test
+├── test-using-parameters/
+│   ├── data/
+│   │   ├── users.csv               # CSV data file for parameterised tests
+│   │   └── users.json              # JSON data file for parameterised tests
+│   ├── env-var.js                  # Reading environment variables
+│   ├── external-csv.js             # Loading parameters from CSV
+│   ├── external-json.js            # Loading parameters from JSON
+│   ├── random-item.js              # Selecting a random item from a list
+│   ├── random-sleep.js             # Using randomised sleep durations
+│   └── random-string.js            # Generating random strings
+├── LICENSE
+└── README.md
+```
 
 ---
 
 ## Topics Covered
 
-- Virtual users and iteration control
-- HTTP request testing with `http.get` / `http.post`
-- Checks and thresholds
-- Test lifecycle: `setup`, default function, `teardown`
-- Stages and ramping patterns
-- Output metrics and result interpretation
+| Directory | What it explores |
+|---|---|
+| `test-types/` | Smoke, load, stress, soak, spike and breakpoint test patterns |
+| `test-scripts/` | HTTP methods, groups, scenarios, custom metrics and tags |
+| `test-using-parameters/` | Environment variables, CSV/JSON data files, random helpers |
+| `browser-testing/` | Browser-mode scripting with screenshot capture |
+| `k6-cloud/` | Running and visualising tests on k6 Cloud |
 
 ---
 
 ## Prerequisites
 
-- [k6 installed](https://k6.io/docs/getting-started/installation/) on your machine
-- Node.js is **not** required — k6 runs its own JavaScript runtime
+Pending review — confirm the required k6 version and any additional dependencies before running scripts.
 
 ---
 
-## Getting Started
+## Usage
 
-```bash
-# Clone the repository
-git clone https://github.com/DiegR02/k6-foundation.git
-cd k6-foundation
-
-# Run a test script (adjust path to match the actual file)
-k6 run scripts/smoke-test.js
-```
-
-> **Note:** Review the available scripts in the repository and replace `scripts/smoke-test.js` with the correct entry point for each exercise.
-
----
-
-## Example Test Structure
-
-```js
-import http from 'k6/http';
-import { check, sleep } from 'k6';
-
-export const options = {
-  vus: 10,
-  duration: '30s',
-  thresholds: {
-    http_req_duration: ['p(95)<500'],
-  },
-};
-
-export default function () {
-  const res = http.get('https://test.k6.io');
-  check(res, {
-    'status is 200': (r) => r.status === 200,
-  });
-  sleep(1);
-}
-```
-
----
-
-## Repository Snapshot
-
-| Field | Value |
-|---|---|
-| Main language | JavaScript |
-| Category | Learning project |
-| Portfolio status | Learning / Practice |
-| Quality signals | Has license |
-
----
-
-## Project Status
-
-This is a **learning and practice repository**, not production software. It is actively used to experiment with k6 features and build familiarity with performance testing workflows.
+Pending review — add exact `k6 run` commands after validating each script's entrypoint and options.
 
 ---
 
 ## License
 
-See [LICENSE](./LICENSE) for details.
+This project is licensed under the terms found in the [LICENSE](LICENSE) file.
+
+---
+
+> **Note:** This is a personal learning project, not production software.
