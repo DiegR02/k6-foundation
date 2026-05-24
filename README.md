@@ -1,51 +1,81 @@
-# K6-Foundation
+# k6-foundation
 
-### 📂 test-types folder
+A personal learning repository for exploring [k6](https://k6.io/) — an open-source load-testing tool. The scripts cover core k6 concepts organised into focused topic directories.
 
-Types of tests K6 can perform. Simple examples like: Load test, Smoke test, Soak Test, Spike test & Stress Test.
+---
 
-### 📂 test-scripts folder
+## Project Structure
 
-Creating Scripts with K6. Scripts that contains assertions, response validations, metrics & custom metrics, tags & custom tags.
-
-### 📂 test-using-parameters folder
-
-Using parameters with K6. Simple examples of random (string, item, sleep, array) functions and how to use external JSON & CSV.
-
-### 📂 k6-cloud folder
-
-K6 Cloud. Tests ready to run using the power of the cloud.
-
-### 📂 browser-testing folder
-
-K6 browser module. A test example of browser testing with k6 module.
-
-### 🔗 Tool Links
-
-- [Grafana K6 Cloud](https://grafana.com/products/cloud/k6/)
-
-- [Mocky](https://designer.mocky.io/)
-
-- [Grafana k6 REST and WS Play](https://test-api.k6.io/)
-
-### ⚙️ Execution commands
-
-If you want to execute one test locally:
-
-```sh
-  k6 run ./script.js
+```
+k6-foundation/
+├── browser-testing/
+│   ├── browser.js                  # Browser-based test script
+│   └── screenshots/                # Captured screenshots from browser runs
+├── k6-cloud/
+│   ├── first-script.js             # First script run on k6 Cloud
+│   ├── k6-test-api.js              # API test executed via k6 Cloud
+│   └── img/                        # Reference screenshots from cloud runs
+├── test-scripts/
+│   ├── custom-metrics.js           # Defining and tracking custom metrics
+│   ├── custom-tags.js              # Applying custom tags to requests
+│   ├── groups.js                   # Organising checks with groups
+│   ├── http-delete.js              # HTTP DELETE request example
+│   ├── http-get.js                 # HTTP GET request example
+│   ├── http-post.js                # HTTP POST request example
+│   ├── scenario.js                 # Scenario-based execution config
+│   └── system-tags.js              # Working with k6 system tags
+├── test-types/
+│   ├── breakpoint-test.js          # Breakpoint test
+│   ├── first-script.js             # Introductory script
+│   ├── load-test.js                # Load test
+│   ├── smoke-test.js               # Smoke test
+│   ├── soak-test.js                # Soak test
+│   ├── spike-test.js               # Spike test
+│   └── stress-test.js              # Stress test
+├── test-using-parameters/
+│   ├── data/
+│   │   ├── users.csv               # CSV data file for parameterised tests
+│   │   └── users.json              # JSON data file for parameterised tests
+│   ├── env-var.js                  # Reading environment variables
+│   ├── external-csv.js             # Loading parameters from CSV
+│   ├── external-json.js            # Loading parameters from JSON
+│   ├── random-item.js              # Selecting a random item from a list
+│   ├── random-sleep.js             # Using randomised sleep durations
+│   └── random-string.js            # Generating random strings
+├── LICENSE
+└── README.md
 ```
 
-If you want to execute one test locally and debug:
+---
 
-```sh
-  k6 run --http-debug=full script.js
-```
+## Topics Covered
 
-If you want to execute one test locally and export the results to the cloud:
+| Directory | What it explores |
+|---|---|
+| `test-types/` | Smoke, load, stress, soak, spike and breakpoint test patterns |
+| `test-scripts/` | HTTP methods, groups, scenarios, custom metrics and tags |
+| `test-using-parameters/` | Environment variables, CSV/JSON data files, random helpers |
+| `browser-testing/` | Browser-mode scripting with screenshot capture |
+| `k6-cloud/` | Running and visualising tests on k6 Cloud |
 
-```sh
-  k6 run script.js -o cloud
-```
+---
 
+## Prerequisites
 
+Pending review — confirm the required k6 version and any additional dependencies before running scripts.
+
+---
+
+## Usage
+
+Pending review — add exact `k6 run` commands after validating each script's entrypoint and options.
+
+---
+
+## License
+
+This project is licensed under the terms found in the [LICENSE](LICENSE) file.
+
+---
+
+> **Note:** This is a personal learning project, not production software.
